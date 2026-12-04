@@ -32,6 +32,7 @@ X0 = (W - COLS * S) / 2
 Y0 = (H - ROWS * S) / 2
 MERAH = (0.86, 0.16, 0.30)
 BIRU = (0.22, 0.38, 0.68)
+HITAM = (0.1, 0.1, 0.1)
 FS = 150                                  # saiz huruf (pt)
 
 per_page = COLS * ROWS
@@ -56,7 +57,8 @@ for p in range(0, len(kad), per_page):
         c.rect(x, y, S, S, stroke=1, fill=0)
         # huruf
         base = y + S * 0.34
-        c.setFillColorRGB(*MERAH)
+        # vokal (termasuk diftong) merah, konsonan (termasuk digraf) hitam
+        c.setFillColorRGB(*(MERAH if set(ch) <= set("aeiou") else HITAM))
         fs = min(FS, 0.84 * S / pdfmetrics.stringWidth(ch, "Outfit", 1))
         c.setFont("Outfit", fs)
         c.drawCentredString(x + S / 2, base, ch)

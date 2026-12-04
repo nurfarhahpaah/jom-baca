@@ -113,11 +113,7 @@ def halaman(c, no, buku, ch):
     c.setFont("Outfit", 11.5); c.setFillColorRGB(*GREY)
     c.drawString(MARGIN, top(45), "Bunyikan huruf. Lekatkan pelekat bulat")
     c.drawString(MARGIN, top(51), "pada ruangan yang disediakan.")
-    # contoh pelekat merah
     r = H.D / 2 * mm
-    c.setFillColorRGB(0.89, 0.15, 0.2); c.circle(MARGIN + r, top(64), r, stroke=0, fill=1)
-    c.setFillColorRGB(*GREY); c.setFont("Outfit", 11)
-    c.drawString(MARGIN + 2 * r + 4 * mm, top(64) - 1.4 * mm, "Contoh pelekat bulat")
     ultraman(c, PW - MARGIN - 52 * mm, top(70), 52 * mm, ch)
     # --- tengah: huruf besar daripada bulatan kosong ---
     xs = [p[0] for p in dots]; ys = [p[1] for p in dots]

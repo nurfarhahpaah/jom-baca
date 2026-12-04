@@ -22,6 +22,9 @@ for v, n in VOKAL.items():
 for k in KONSONAN:
     kad += [k] * (2 if k in GANDA else 1)
 
+# Digraf dan diftong (1 muka surat penuh, 12 kad)
+DIGRAF = {"ng": 2, "ny": 2, "sy": 1, "kh": 1, "gh": 1,
+          "ai": 2, "au": 2, "oi": 1}
 COLS, ROWS = 3, 4
 S = 64 * mm                              # sisi kad
 W, H = A4
@@ -31,11 +34,18 @@ MERAH = (0.86, 0.16, 0.30)
 BIRU = (0.22, 0.38, 0.68)
 FS = 150                                  # saiz huruf (pt)
 
+per_page = COLS * ROWS
+while len(kad) % per_page:              # genapkan muka surat sebelum digraf
+    kad.append(None)
+for d, n in DIGRAF.items():
+    kad += [d] * n
+
 c = canvas.Canvas(os.path.join(HERE, "kad-huruf.pdf"), pagesize=A4)
 c.setTitle("Kad Huruf - Jom Baca")
-per_page = COLS * ROWS
 for p in range(0, len(kad), per_page):
     for i, ch in enumerate(kad[p:p + per_page]):
+        if ch is None:
+            continue
         r, col = divmod(i, COLS)
         x = X0 + col * S
         y = H - Y0 - (r + 1) * S
@@ -47,7 +57,8 @@ for p in range(0, len(kad), per_page):
         # huruf
         base = y + S * 0.34
         c.setFillColorRGB(*MERAH)
-        c.setFont("Outfit", FS)
+        fs = min(FS, 0.84 * S / pdfmetrics.stringWidth(ch, "Outfit", 1))
+        c.setFont("Outfit", fs)
         c.drawCentredString(x + S / 2, base, ch)
         # garis tulis putus-putus biru
         c.setStrokeColorRGB(*BIRU)

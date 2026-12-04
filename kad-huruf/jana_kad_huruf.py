@@ -13,8 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 pdfmetrics.registerFont(TTFont("Outfit", os.path.join(HERE, "Outfit-Medium.ttf")))
 
 # Bilangan salinan setiap kad (vokal diperbanyakkan kerana paling kerap digunakan)
-VOKAL = {"a": 7, "i": 7, "u": 5, "e": 5, "o": 5}
-KONSONAN = list("bcdfghjklmnpqrstvwxyz")
+VOKAL = {"a": 7, "i": 7, "u": 6, "e": 5, "o": 5}
+KONSONAN = list("bcdfghjklmnpqrstvwyz")   # tanpa x
 GANDA = set("bdklmnoprst") - set("o")   # konsonan lazim diberi 2 salinan
 kad = []
 for v, n in VOKAL.items():
